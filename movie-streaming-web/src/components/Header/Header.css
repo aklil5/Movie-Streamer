@@ -1,0 +1,210 @@
+:root {
+  --header-bg: #0b0a0a;
+  --header-surface: #151313;
+  --header-border: #3a3636;
+  --header-text: #f2f2f2;
+  --header-muted: #8a8585;
+  --header-accent: #e8a03a;
+  --header-mono: 'JetBrains Mono', 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --header-left-col: 340px;      /* wider to fit the bigger logo */
+  --header-search-max: 640px;    /* wider search bar */
+}
+
+.header_outer_container {
+  position: sticky;
+  top: 5px;
+  left: 0;
+  width: 100%;
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  font-family: var(--header-mono);
+  z-index: 100;
+}
+
+.header_container {
+  width: 100%;
+  padding: 0 24px 0 27px;
+  box-sizing: border-box;
+}
+
+/* ---------- Top row ---------- */
+.header_top {
+  height: 104px;
+  display: grid;
+  grid-template-columns: var(--header-left-col) minmax(0, var(--header-search-max)) 1fr;
+  align-items: center;
+}
+
+.header_logo img {
+  display: block;
+  height: 68px;
+  width: auto;
+  margin-left: -24px; /* trims the padding baked into the logo image */
+  cursor: pointer;
+}
+
+/* ---------- Search ---------- */
+.header_search {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 24px;
+  gap: 14px;
+  background-color: var(--header-surface);
+  border: 1px solid var(--header-border);
+  border-radius: 999px;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.header_search:focus-within {
+  border-color: var(--header-accent);
+}
+
+.header_search_icon {
+  color: var(--header-text);
+  font-size: 26px !important;
+}
+
+.header_search input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--header-text);
+  font-family: var(--header-mono);
+  font-size: 16px;
+}
+
+.header_search input::placeholder {
+  color: var(--header-muted);
+}
+
+/* ---------- Right nav buttons ---------- */
+.header_nav {
+  justify-self: end;
+}
+
+.header_nav ul {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header_nav_btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--header-border);
+  border-radius: 999px;
+  background-color: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.header_nav_btn svg {
+  font-size: 26px;
+}
+
+.header_nav_btn:hover {
+  background-color: var(--header-surface);
+  border-color: var(--header-muted);
+}
+
+/* ---------- Category row ---------- */
+/* Same grid as .header_top so the list lines up exactly with the search bar */
+.header_categories {
+  display: grid;
+  grid-template-columns: var(--header-left-col) minmax(0, var(--header-search-max)) 1fr;
+  padding-bottom: 18px;
+}
+
+.header_categories ul {
+  grid-column: 2;            /* same column = same width as the search bar */
+  min-width: 0;
+  height: 44px;              /* exactly one row of pills */
+  display: flex;
+  flex-wrap: wrap;           /* pills that don't fit drop to a hidden 2nd row */
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;          /* hides the wrapped pills -> they vanish from the right */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.category_pill {
+  flex: 0 0 auto;            /* never squash a pill, it either fits or it's hidden */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border: 1px solid var(--header-border);
+  border-radius: 999px;
+  color: var(--header-muted);
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.category_pill svg {
+  font-size: 22px;
+}
+
+.category_pill:hover {
+  color: var(--header-text);
+  border-color: var(--header-muted);
+}
+
+.category_pill.active {
+  background-color: var(--header-accent);
+  border-color: var(--header-accent);
+  color: #1a1209;
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  :root {
+    --header-left-col: 240px;
+  }
+  .header_logo img {
+    height: 56px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .header_top {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .header_logo img {
+    margin-left: 0;
+    height: 48px;
+  }
+  .header_nav_btn span {
+    display: none;
+  }
+  .header_nav_btn {
+    padding: 0 16px;
+  }
+
+  /* Columns can't line up with the search bar here, so the row
+     simply takes the full width and still hides what doesn't fit */
+  .header_categories {
+    display: block;
+  }
+}
