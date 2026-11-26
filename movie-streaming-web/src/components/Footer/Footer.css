@@ -1,0 +1,140 @@
+/* Footer.css */
+.footer {
+  --footer-bg: #0b0a0a;
+  --footer-surface: #151313;
+  --footer-border: #3a3636;
+  --footer-text: #f2f2f2;
+  --footer-beige: #cfc6b8;
+  --footer-muted: #8a8585;
+  --footer-mono: 'JetBrains Mono', 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  width: 100%;
+  margin-top: 64px;
+  padding: 56px 24px 40px;
+  box-sizing: border-box;
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-mono);
+}
+
+.footer_container {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Title ---------- */
+.footer_title {
+  margin: 0 0 44px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--footer-muted);
+}
+
+/* ---------- App links ---------- */
+.footer_apps {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 16px;
+  list-style: none;
+  margin: 0 0 48px;
+  padding: 0;
+}
+
+.footer_app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.footer_app:hover {
+  transform: translateY(-3px);
+}
+
+.footer_app_icon {
+  font-size: 40px !important;
+  margin-bottom: 10px;
+  color: var(--footer-beige);
+  transition: color 0.2s;
+}
+
+.footer_app:hover .footer_app_icon {
+  color: var(--footer-text);
+}
+
+.footer_app_name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--footer-beige);
+  white-space: nowrap;
+}
+
+.footer_app_note {
+  font-size: 12px;
+  color: var(--footer-muted);
+}
+
+/* ---------- Support button ---------- */
+.footer_support {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--footer-border);
+  border-radius: 999px;
+  background-color: var(--footer-surface);
+  color: var(--footer-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.footer_support svg {
+  font-size: 20px;
+}
+
+.footer_support:hover {
+  background-color: #1d1a1a;
+  border-color: var(--footer-muted);
+}
+
+/* ---------- Credit ---------- */
+.footer_credit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 40px 0 0;
+  font-size: 13px;
+  color: var(--footer-beige);
+}
+
+.footer_heart {
+  font-size: 16px !important;
+  color: #e5252a;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .footer {
+    padding: 40px 16px 32px;
+  }
+  .footer_apps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer_credit {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
