@@ -12,7 +12,7 @@
 
 .header_outer_container {
   position: sticky;
-  top: 5px;
+  /* top: 5px; */
   left: 0;
   width: 100%;
   background-color: var(--header-bg);
