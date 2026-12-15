@@ -1,4 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap');
+/* Material icons (the download and play icons) */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0');
+
+/* makes the icon names (like download) show as icons */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
 
 .banner {
     position: relative;
@@ -24,6 +44,7 @@
 .banner_image {
     position: absolute;
     inset: 0;
+    background-color: #1b1b1b; /* shows while the picture loads */
     background-size: cover;
     background-position: center top; /* keeps the top of the picture, any crop happens at the bottom */
 }
@@ -97,6 +118,10 @@
     gap: 0.75rem;
 }
 .banner_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
     height: 3rem;
     padding: 0 1.7rem;
     border: none;
@@ -107,6 +132,13 @@
     color: #fff;
     background-color: #353535;
     cursor: pointer;
+    text-decoration: none;
+}
+.banner_button .material-symbols-outlined {
+    font-size: 1.5rem;
+}
+.banner_button.play .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1; /* filled play triangle */
 }
 .banner_button:hover {
     background-color: #474747;
